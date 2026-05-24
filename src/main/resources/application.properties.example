@@ -1,0 +1,8 @@
+spring.application.name=YOUR_APP_NAME
+spring.datasource.url=YOUR_URL
+spring.datasource.username=YOUR_USERNAME
+spring.datasource.password=YOUR_PASSWORD
+
+spring.jpa.hibernate.ddl-auto=YOUR_OPTION
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
