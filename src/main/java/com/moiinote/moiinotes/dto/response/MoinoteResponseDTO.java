@@ -1,4 +1,4 @@
-package com.moiinote.moiinotes.dto;
+package com.moiinote.moiinotes.dto.response;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

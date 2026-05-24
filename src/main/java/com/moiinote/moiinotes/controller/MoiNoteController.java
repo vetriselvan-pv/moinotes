@@ -12,8 +12,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import com.moiinote.moiinotes.dto.MoinoteRequestDTO;
-import com.moiinote.moiinotes.dto.MoinoteResponseDTO; 
+
+import com.moiinote.moiinotes.dto.request.MoinoteRequestDTO;
+import com.moiinote.moiinotes.dto.response.MoinoteResponseDTO;
 
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;

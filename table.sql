@@ -20,9 +20,9 @@ CREATE TABLE moinote (
     amount NUMERIC(15, 2) NOT NULL,
     description VARCHAR(255) ,
     gold VARCHAR(25) NOT NULL ,
-    createdOn TIMESTAMP NOT NULL ,
-    createdBy VARCHAR(200) NOT NULL ,
-    modifiedOn TIMESTAMP NOT NULL ,
-    modifiedBy VARCHAR(200) NOT NULL ,
+    created_on TIMESTAMP NOT NULL ,
+    created_by VARCHAR(200) NOT NULL ,
+    updated_on TIMESTAMP NOT NULL ,
+    updated_by VARCHAR(200) NOT NULL ,
 
 )

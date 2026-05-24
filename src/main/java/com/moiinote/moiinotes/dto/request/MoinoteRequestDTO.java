@@ -1,4 +1,4 @@
-package com.moiinote.moiinotes.dto;
+package com.moiinote.moiinotes.dto.request;
 
 import java.math.BigDecimal; 
 
@@ -14,6 +14,7 @@ public record MoinoteRequestDTO (
     @Positive(message = "Amount cannot be empty")
     BigDecimal amount,
 
+    @NotBlank(message = "Village is mandatory")
     String village,
 
     String description,

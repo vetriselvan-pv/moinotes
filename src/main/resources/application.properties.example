@@ -6,3 +6,6 @@ spring.datasource.password=YOUR_PASSWORD
 spring.jpa.hibernate.ddl-auto=YOUR_OPTION
 spring.jpa.show-sql=true
 spring.jpa.properties.hibernate.format_sql=true
+
+app.security.jwt.secert = YOUR_KEY
+app.security.jwt.expiration_ms = YOUR_DURATION

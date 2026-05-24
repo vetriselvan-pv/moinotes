@@ -1,19 +1,18 @@
 package com.moiinote.moiinotes.controller;
 
-import java.nio.charset.StandardCharsets;
-import java.util.Date;
 import java.util.Map;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
-import com.moiinote.moiinotes.model.Users;
-import com.moiinote.moiinotes.repository.UsersRepository;
-
-import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.security.Keys;
+import org.springframework.web.bind.annotation.RestController; 
+import com.moiinote.moiinotes.dto.request.RegisterRequestDTO;
+import com.moiinote.moiinotes.dto.response.RegisterResponseDTO; 
+import com.moiinote.moiinotes.security.JwtService;
+import com.moiinote.moiinotes.services.UsersService;
 
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -23,43 +22,31 @@ import org.springframework.web.bind.annotation.RequestBody;
 public class UsersController {
 
     private final AuthenticationManager authenticationManager;
-    private final UsersRepository usersRepository;
-    private final org.springframework.security.crypto.password.PasswordEncoder passwordEncoder;
-    private final String SECRET_KEY = "YourSuperSecretKeyForJWTGenerationThatIsLongEnough";
 
-    public UsersController(AuthenticationManager authenticationManager, UsersRepository usersRepository,
-            org.springframework.security.crypto.password.PasswordEncoder passwordEncoder) {
+    @Autowired
+    private JwtService jwtService;
+
+    @Autowired
+    private UsersService usersService;
+
+    public UsersController(AuthenticationManager authenticationManager) {
         this.authenticationManager = authenticationManager;
-        this.usersRepository = usersRepository;
-        this.passwordEncoder = passwordEncoder;
     }
 
     @PostMapping("/register")
-    public Map<String, String> register(@RequestBody Map<String, String> request) {
-
-        String username = request.get("username");
-        String plainPassword = request.get("password");
-
-        Users user = new Users(username, passwordEncoder.encode(plainPassword));
-        usersRepository.save(user);
-
-        return Map.of("message", "User registered successfully inside manual PostgreSQL table!");
-    
+    public ResponseEntity<RegisterResponseDTO> register(@RequestBody RegisterRequestDTO request) {
+        RegisterResponseDTO user = usersService.create(request);
+        return new ResponseEntity<RegisterResponseDTO>(user, HttpStatus.CREATED);
     }
 
     @PostMapping("/login")
     public Map<String, String> login(@RequestBody Map<String, String> request) {
-        String username  = request.get("username");
-        String password  = request.get("password");
-
-            authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(username, password));
-
-        String token = Jwts.builder().subject(username).issuedAt(new Date())
-                .expiration(new Date(System.currentTimeMillis() + 86400000))
-                .signWith(Keys.hmacShaKeyFor(SECRET_KEY.getBytes(StandardCharsets.UTF_8))).compact();
+        String username = request.get("username");
+        String password = request.get("password");
+        authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(username, password));
+        String token = jwtService.generateToken(username);
 
         return Map.of("token", token);
     }
-    
 
 }

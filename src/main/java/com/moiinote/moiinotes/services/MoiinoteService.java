@@ -4,10 +4,10 @@ import com.moiinote.moiinotes.repository.UsersRepository;
 import java.util.List; 
 import org.springframework.data.rest.webmvc.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional; 
+import org.springframework.transaction.annotation.Transactional;
 
-import com.moiinote.moiinotes.dto.MoinoteRequestDTO;
-import com.moiinote.moiinotes.dto.MoinoteResponseDTO;
+import com.moiinote.moiinotes.dto.request.MoinoteRequestDTO;
+import com.moiinote.moiinotes.dto.response.MoinoteResponseDTO;
 import com.moiinote.moiinotes.model.Moinote;
 import com.moiinote.moiinotes.repository.MoiNoteRepository;
 
