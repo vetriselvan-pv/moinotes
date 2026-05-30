@@ -7,7 +7,7 @@ import org.springframework.context.annotation.Configuration;
 @ConfigurationProperties(prefix = "app.security.jwt")
 public class ApplicationProperties {
     private String secertKey;
-    private int expirationMs;
+    private int expirationms;
 
     public void setSecertKey(String secertKey) {
         this.secertKey = secertKey;
@@ -17,12 +17,12 @@ public class ApplicationProperties {
         return secertKey;
     }
 
-    public int getExpirationMs() {
-        return expirationMs;
+    public int getExpirationms() {
+        return expirationms;
     }
 
-    public void setExpirationKey(int expirationMs) {
-        this.expirationMs = expirationMs;
+    public void setExpirationms(int expirationMs) {
+        this.expirationms = expirationMs;
     }
 
 }

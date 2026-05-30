@@ -2,7 +2,6 @@ package com.moiinote.moiinotes.controller;
 
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -22,15 +21,13 @@ import org.springframework.web.bind.annotation.RequestBody;
 public class UsersController {
 
     private final AuthenticationManager authenticationManager;
+    private final JwtService jwtService;
+    private final UsersService usersService;
 
-    @Autowired
-    private JwtService jwtService;
-
-    @Autowired
-    private UsersService usersService;
-
-    public UsersController(AuthenticationManager authenticationManager) {
+    public UsersController(AuthenticationManager authenticationManager, JwtService jwtService, UsersService usersService) {
         this.authenticationManager = authenticationManager;
+        this.jwtService = jwtService;
+        this.usersService = usersService;
     }
 
     @PostMapping("/register")

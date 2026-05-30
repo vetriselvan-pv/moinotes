@@ -1,16 +1,11 @@
 package com.moiinote.moiinotes.security;
 
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
+import java.io.IOException; 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
-
-import javax.print.attribute.standard.Media;
-
-import org.apache.tomcat.util.http.parser.MediaType;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.http.HttpStatus;

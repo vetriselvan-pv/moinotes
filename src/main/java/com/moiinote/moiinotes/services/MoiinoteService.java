@@ -33,7 +33,7 @@ public class MoiinoteService {
 
     @Transactional
     public MoinoteResponseDTO create(MoinoteRequestDTO request) {
-        Moinote moinote = new Moinote(request.name(), request.village(), request.amount(), request.description());
+        Moinote moinote = new Moinote(request.name(), request.village(), request.amount(), request.description(), request.gold());
         Moinote saved = moiNoteRepository.save(moinote);
         return mapToResponse(saved);
     }
