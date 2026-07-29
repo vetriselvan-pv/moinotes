@@ -14,6 +14,9 @@ export const Colors = {
     backgroundElement: '#F0F0F3',
     backgroundSelected: '#E0E1E6',
     textSecondary: '#60646C',
+    primary: '#3c87f7',
+    primaryText: '#ffffff',
+    error: '#e5484d',
   },
   dark: {
     text: '#ffffff',
@@ -21,6 +24,9 @@ export const Colors = {
     backgroundElement: '#212225',
     backgroundSelected: '#2E3135',
     textSecondary: '#B0B4BA',
+    primary: '#3c87f7',
+    primaryText: '#ffffff',
+    error: '#e5484d',
   },
 } as const;
 
@@ -51,6 +57,47 @@ export const Fonts = Platform.select({
   },
 });
 
+export const Typography = {
+  default: {
+    fontSize: 16,
+    lineHeight: 24,
+    fontWeight: 500,
+  },
+  title: {
+    fontSize: 48,
+    lineHeight: 52,
+    fontWeight: 600,
+  },
+  small: {
+    fontSize: 14,
+    lineHeight: 20,
+    fontWeight: 500,
+  },
+  smallBold: {
+    fontSize: 14,
+    lineHeight: 20,
+    fontWeight: 700,
+  },
+  subtitle: {
+    fontSize: 32,
+    lineHeight: 44,
+    fontWeight: 600,
+  },
+  link: {
+    fontSize: 14,
+    lineHeight: 30,
+  },
+  linkPrimary: {
+    fontSize: 14,
+    lineHeight: 30,
+  },
+  code: {
+    fontFamily: Fonts.mono,
+    fontWeight: (Platform.select({ android: 700 }) ?? 500) as 500 | 700,
+    fontSize: 12,
+  },
+} as const;
+
 export const Spacing = {
   half: 2,
   one: 4,
@@ -61,5 +108,5 @@ export const Spacing = {
   six: 64,
 } as const;
 
-export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
+export const BottomTabInset = Platform.select({ ios: 50, android: 80, web: 64 }) ?? 0;
 export const MaxContentWidth = 800;
