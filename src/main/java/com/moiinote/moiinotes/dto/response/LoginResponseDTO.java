@@ -1,4 +1,4 @@
-package com.moiinote.moiinotes.dto.request;
+package com.moiinote.moiinotes.dto.response;
 
 public record LoginResponseDTO(
     
