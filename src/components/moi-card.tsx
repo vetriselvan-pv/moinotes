@@ -1,30 +1,65 @@
-import { StyleSheet } from "react-native";
+import { useRouter } from "expo-router";
+import { StyleSheet, View } from "react-native";
 
+import { AnimatedPressable } from "@/components/animated-pressable";
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
 import { Spacing } from "@/constants/theme";
-import type { Moi } from "@/services/moi-api";
+import { formatAmount, type Moi } from "@/services/moi-api";
 
 export function MoiCard({ moi }: { moi: Moi }) {
+  const router = useRouter();
+
+  const isReceived = moi.direction === "received";
+  const subtitle = [moi.relation, moi.villageName].filter(Boolean).join(" · ");
+
   return (
-    <ThemedView type="backgroundElement" style={styles.card}>
-      <ThemedView style={styles.header}>
-        <ThemedText type="smallBold" style={styles.title}>
-          {moi.title}
-        </ThemedText>
-        <ThemedView type="backgroundSelected" style={styles.tagPill}>
-          <ThemedText type="small" themeColor="textSecondary">
-            {moi.tag}
+    <AnimatedPressable onPress={() => router.push(`/add-moi?id=${moi.id}`)}>
+      <ThemedView type="backgroundElement" style={styles.card}>
+        <View style={styles.header}>
+          <View style={styles.nameBlock}>
+            <ThemedText type="smallBold" numberOfLines={1}>
+              {moi.personName}
+            </ThemedText>
+            {subtitle ? (
+              <ThemedText type="small" themeColor="textSecondary" numberOfLines={1}>
+                {subtitle}
+              </ThemedText>
+            ) : null}
+          </View>
+          <ThemedText
+            type="smallBold"
+            themeColor={isReceived ? "success" : "error"}
+            style={styles.amount}
+          >
+            {isReceived ? "+" : "−"} {formatAmount(moi)}
           </ThemedText>
-        </ThemedView>
+        </View>
+
+        <View style={styles.metaRow}>
+          <ThemedView type="backgroundSelected" style={styles.pill}>
+            <ThemedText type="small" themeColor="textSecondary">
+              {isReceived ? "Received" : "Given"}
+            </ThemedText>
+          </ThemedView>
+          {moi.functionName ? (
+            <ThemedText type="small" themeColor="textSecondary" numberOfLines={1} style={styles.functionText}>
+              {moi.functionName}
+            </ThemedText>
+          ) : null}
+        </View>
+
+        {moi.note ? (
+          <ThemedText type="small" themeColor="textSecondary" numberOfLines={2}>
+            {moi.note}
+          </ThemedText>
+        ) : null}
+
+        <ThemedText type="small" themeColor="textSecondary">
+          {new Date(moi.date).toLocaleDateString()}
+        </ThemedText>
       </ThemedView>
-      <ThemedText type="small" themeColor="textSecondary" numberOfLines={3}>
-        {moi.content}
-      </ThemedText>
-      <ThemedText type="small" themeColor="textSecondary">
-        {new Date(moi.createdAt).toLocaleDateString()}
-      </ThemedText>
-    </ThemedView>
+    </AnimatedPressable>
   );
 }
 
@@ -37,15 +72,27 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: "row",
     justifyContent: "space-between",
+    alignItems: "flex-start",
+    gap: Spacing.two,
+  },
+  nameBlock: {
+    flex: 1,
+    gap: Spacing.half,
+  },
+  amount: {
+    textAlign: "right",
+  },
+  metaRow: {
+    flexDirection: "row",
     alignItems: "center",
     gap: Spacing.two,
   },
-  title: {
-    flex: 1,
-  },
-  tagPill: {
+  pill: {
     paddingHorizontal: Spacing.two,
     paddingVertical: Spacing.half,
     borderRadius: Spacing.five,
+  },
+  functionText: {
+    flex: 1,
   },
 });

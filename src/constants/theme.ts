@@ -17,6 +17,7 @@ export const Colors = {
     primary: '#3c87f7',
     primaryText: '#ffffff',
     error: '#e5484d',
+    success: '#30a46c',
   },
   dark: {
     text: '#ffffff',
@@ -27,6 +28,7 @@ export const Colors = {
     primary: '#3c87f7',
     primaryText: '#ffffff',
     error: '#e5484d',
+    success: '#3dd68c',
   },
 } as const;
 

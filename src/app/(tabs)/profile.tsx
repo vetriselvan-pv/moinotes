@@ -3,37 +3,41 @@ import { SymbolView } from "expo-symbols";
 import { Pressable, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { ProfileIcon } from "@/components/illustrations/profile-illustration";
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
 import { BottomTabInset, MaxContentWidth, Spacing } from "@/constants/theme";
+import { useAuth } from "@/hooks/use-auth";
 import { useTheme } from "@/hooks/use-theme";
 
 export default function ProfileScreen() {
   const theme = useTheme();
   const router = useRouter();
+  const { user, signOut } = useAuth();
+
+  const handleLogout = async () => {
+    await signOut();
+    router.replace("/login");
+  };
 
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
-        <ThemedView type="backgroundElement" style={styles.avatar}>
-          <SymbolView
-            tintColor={theme.textSecondary}
-            name={{ ios: "person.crop.circle.fill", android: "account_circle", web: "account_circle" }}
-            size={64}
-          />
-        </ThemedView>
+        <ProfileIcon size={112} />
 
         <ThemedView style={styles.info}>
           <ThemedText type="subtitle" style={styles.centerText}>
-            Moi User
+            {user?.name ?? "Moi User"}
           </ThemedText>
-          <ThemedText themeColor="textSecondary" style={styles.centerText}>
-            moi.user@example.com
-          </ThemedText>
+          {user?.email ? (
+            <ThemedText themeColor="textSecondary" style={styles.centerText}>
+              {user.email}
+            </ThemedText>
+          ) : null}
         </ThemedView>
 
         <Pressable
-          onPress={() => router.replace("/login")}
+          onPress={handleLogout}
           style={({ pressed }) => [styles.logoutButton, { opacity: pressed ? 0.7 : 1 }]}
         >
           <SymbolView
@@ -62,13 +66,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.four,
     paddingBottom: BottomTabInset,
     maxWidth: MaxContentWidth,
-  },
-  avatar: {
-    width: 96,
-    height: 96,
-    borderRadius: 48,
-    alignItems: "center",
-    justifyContent: "center",
   },
   info: {
     gap: Spacing.half,

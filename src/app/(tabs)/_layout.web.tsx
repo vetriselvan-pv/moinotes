@@ -10,13 +10,13 @@ import type { ReactNode } from "react";
 import { Pressable, StyleSheet, type ViewStyle } from "react-native";
 import type { SFSymbol } from "sf-symbols-typescript";
 
-import { ThemedText } from "./themed-text";
-import { ThemedView } from "./themed-view";
-
+import { ProfileIcon } from "@/components/illustrations/profile-illustration";
+import { ThemedText } from "@/components/themed-text";
+import { ThemedView } from "@/components/themed-view";
 import { MaxContentWidth, Spacing } from "@/constants/theme";
 import { useTheme } from "@/hooks/use-theme";
 
-export default function AppTabs() {
+export default function TabsLayout() {
   return (
     <Tabs>
       <TabSlot style={styles.slot} />
@@ -27,9 +27,9 @@ export default function AppTabs() {
               Search
             </TabButton>
           </TabTrigger>
-          <TabTrigger name="notes" href="/notes" asChild>
+          <TabTrigger name="history" href="/history" asChild>
             <TabButton ios="note.text" web="notes">
-              Notes
+              History
             </TabButton>
           </TabTrigger>
           <TabTrigger name="add-moi" href="/add-moi" asChild>
@@ -38,7 +38,7 @@ export default function AppTabs() {
             </TabButton>
           </TabTrigger>
           <TabTrigger name="profile" href="/profile" asChild>
-            <TabButton ios="person.circle" web="person">
+            <TabButton icon={(color) => <ProfileIcon variant="glyph" color={color} size={22} />}>
               Profile
             </TabButton>
           </TabTrigger>
@@ -49,8 +49,10 @@ export default function AppTabs() {
 }
 
 type TabButtonProps = TabTriggerSlotProps & {
-  ios: SFSymbol;
-  web: AndroidSymbol;
+  ios?: SFSymbol;
+  web?: AndroidSymbol;
+  /** Overrides the default SF Symbol icon with a custom-rendered one (e.g. an illustration). */
+  icon?: (color: string) => ReactNode;
 };
 
 function TabButton({
@@ -58,21 +60,20 @@ function TabButton({
   isFocused,
   ios,
   web,
+  icon,
   ...props
 }: TabButtonProps) {
   const theme = useTheme();
+  const color = isFocused ? theme.text : theme.textSecondary;
 
   return (
     <Pressable {...props} style={styles.tabButtonPressable}>
-      <SymbolView
-        tintColor={isFocused ? theme.text : theme.textSecondary}
-        name={{ ios, web }}
-        size={22}
-      />
-      <ThemedText
-        type="small"
-        themeColor={isFocused ? "text" : "textSecondary"}
-      >
+      {icon ? (
+        icon(color)
+      ) : (
+        <SymbolView tintColor={color} name={{ ios: ios!, web: web! }} size={22} />
+      )}
+      <ThemedText type="small" themeColor={isFocused ? "text" : "textSecondary"}>
         {children}
       </ThemedText>
     </Pressable>
