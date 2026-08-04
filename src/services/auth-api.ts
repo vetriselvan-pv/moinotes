@@ -18,3 +18,7 @@ export async function register(name: string, email: string, password: string): P
 export async function login(email: string, password: string): Promise<AuthSession> {
   return http.post<AuthSession>("/auth/login", { email, password });
 }
+
+export async function changePassword(currentPassword: string, newPassword: string): Promise<void> {
+  return http.post<void>("/auth/change-password", { currentPassword, newPassword });
+}

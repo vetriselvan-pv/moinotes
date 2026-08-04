@@ -22,6 +22,13 @@ export default function SearchScreen() {
 
   useEffect(() => {
     let cancelled = false;
+    if (!name.trim() && !villageName.trim()) {
+      setResults([]);
+      setLoading(false);
+      setError(null);
+      return;
+    }
+
     setLoading(true);
 
     const handle = setTimeout(() => {

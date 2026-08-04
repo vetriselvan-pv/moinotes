@@ -156,19 +156,29 @@ export default function AddMoiScreen() {
 
   const handleDelete = () => {
     if (!id) return;
+
+    const doDelete = async () => {
+      try {
+        await deleteMoi(id);
+        router.push("/history");
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Couldn't delete. Try again.");
+      }
+    };
+
+    if (Platform.OS === "web") {
+      if (window.confirm("Remove this entry? This can't be undone.")) {
+        doDelete();
+      }
+      return;
+    }
+
     Alert.alert("Delete moi", "Remove this entry? This can't be undone.", [
       { text: "Cancel", style: "cancel" },
       {
         text: "Delete",
         style: "destructive",
-        onPress: async () => {
-          try {
-            await deleteMoi(id);
-            router.push("/history");
-          } catch (err) {
-            setError(err instanceof Error ? err.message : "Couldn't delete. Try again.");
-          }
-        },
+        onPress: doDelete,
       },
     ]);
   };

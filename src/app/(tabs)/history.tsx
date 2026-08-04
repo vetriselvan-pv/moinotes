@@ -1,3 +1,4 @@
+import { useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { RefreshControl, SectionList, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -46,9 +47,11 @@ export default function MoiHistoryScreen() {
     }
   }, []);
 
-  useEffect(() => {
-    load().then(() => setLoading(false));
-  }, [load]);
+  useFocusEffect(
+    useCallback(() => {
+      load().then(() => setLoading(false));
+    }, [load])
+  );
 
   const handleRefresh = async () => {
     setRefreshing(true);

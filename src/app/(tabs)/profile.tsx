@@ -37,8 +37,20 @@ export default function ProfileScreen() {
         </ThemedView>
 
         <Pressable
+          onPress={() => router.push("/reset-password")}
+          style={({ pressed }) => [styles.actionButton, { opacity: pressed ? 0.7 : 1 }]}
+        >
+          <SymbolView
+            tintColor={theme.primary}
+            name={{ ios: "lock", android: "lock", web: "lock" }}
+            size={16}
+          />
+          <ThemedText themeColor="primary">Change Password</ThemedText>
+        </Pressable>
+
+        <Pressable
           onPress={handleLogout}
-          style={({ pressed }) => [styles.logoutButton, { opacity: pressed ? 0.7 : 1 }]}
+          style={({ pressed }) => [styles.actionButton, { opacity: pressed ? 0.7 : 1 }]}
         >
           <SymbolView
             tintColor={theme.error}
@@ -73,7 +85,7 @@ const styles = StyleSheet.create({
   centerText: {
     textAlign: "center",
   },
-  logoutButton: {
+  actionButton: {
     flexDirection: "row",
     alignItems: "center",
     gap: Spacing.one,
